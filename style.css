@@ -1,0 +1,409 @@
+/* Skrifttyper ligger i mappen font, så siden ikke henter noget udefra */
+@font-face { font-family: Unbounded; src: url("font/unbounded.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: Figtree; src: url("font/figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("font/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+/* Farver samlet ét sted, så de er nemme at ændre */
+:root {
+  --baggrund: #14062b;
+  --tekst: #f6f1ff;
+  --daempet: #cbbbe8;
+  --gul: #ffe345;
+  --violet: #6d3fe0;
+  --pink: #ad2b8d;
+  --groen: #17785a;
+}
+
+/* Gør bredder nemmere at regne med */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+/* De lilla lyspletter giver glasset noget at sløre */
+body {
+  margin: 0;
+  color: var(--tekst);
+  font-family: Figtree, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  background:
+    radial-gradient(circle at 15% 35%, #5b21b6 0, transparent 38%) fixed,
+    radial-gradient(circle at 90% 65%, #86198f 0, transparent 36%) fixed,
+    radial-gradient(circle at 45% 105%, #3730a3 0, transparent 40%) fixed,
+    var(--baggrund);
+}
+
+h1, h2, h3 { margin: 0; font-family: Unbounded, Arial, sans-serif; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(1.6rem, 4.6vw, 3.4rem); font-weight: 800; }
+h2 { font-size: clamp(1.4rem, 3.2vw, 2.2rem); font-weight: 700; }
+h3 { font-size: 1rem; font-weight: 600; }
+p { margin: 0; }
+a { color: var(--gul); }
+a:focus-visible, button:focus-visible, summary:focus-visible, video:focus-visible { outline: 3px solid var(--gul); outline-offset: 3px; }
+.gul { color: var(--gul); }
+
+/* Glas: halvgennemsigtig flade, der slører det, der ligger bagved */
+.glas {
+  background: rgb(255 255 255 / 9%);
+  border: 1px solid rgb(255 255 255 / 20%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 25%), 0 12px 32px rgb(0 0 0 / 30%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+/* Manden, der hænger i e'et. Størrelsen er i em, så han følger overskriften */
+.haenger { position: relative; white-space: nowrap; }
+.mand {
+  position: absolute;
+  left: calc(100% - 0.17em);
+  top: 0.68em;
+  width: 1.2em;
+  height: 1.95em;
+  overflow: visible;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 12% 8%;
+  animation: sving 2.6s ease-in-out infinite alternate;
+}
+.mand path { fill: none; }
+.mand circle { stroke: none; }
+@keyframes sving { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+
+/* Toppen */
+.top {
+  position: fixed;
+  z-index: 10;
+  top: 0.75rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border-radius: 14px;
+  background: rgb(28 8 62 / 60%);
+}
+
+.logo { color: var(--tekst); font-family: Unbounded, Arial, sans-serif; font-size: 0.8rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+
+.knap {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 9px;
+  background: var(--gul);
+  color: #1c0a38;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.top-link { padding: 0.55rem 0.5rem; border-radius: 9px; color: var(--tekst); font-size: 0.95rem; font-weight: 600; text-decoration: none; }
+.top-link:hover { background: rgb(255 255 255 / 12%); }
+.top .knap { padding: 0.5rem 0.7rem; font-size: 0.9rem; }
+.glas-knap { border: 1px solid rgb(255 255 255 / 35%); background: rgb(255 255 255 / 12%); color: var(--tekst); }
+
+/* Menu med projekter. <details> kan selv åbne og lukke, når man klikker */
+.top-menu { display: flex; align-items: center; gap: 0.25rem; white-space: nowrap; }
+.projekter summary { padding: 0.55rem 0.5rem; border-radius: 9px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+.projekter summary:hover { background: rgb(255 255 255 / 12%); }
+.projekter ul {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  width: min(21rem, 100%);
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 14px;
+  background: #260b54;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 45%);
+  list-style: none;
+}
+.projekter li a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0.75rem; border-radius: 8px; color: var(--tekst); font-weight: 600; text-decoration: none; }
+.projekter li a:hover { background: rgb(255 255 255 / 12%); }
+.projekter li span { color: var(--daempet); font-size: 0.85rem; font-weight: 400; }
+
+/* Tekst, der kun læses op af skærmlæsere */
+.skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Forsiden og siden "Proces": hver sektion fylder en skærm, og browseren stopper ved den næste (scroll snap) */
+.forside { scroll-snap-type: y proximity; }
+.skaerm { display: grid; align-items: center; min-height: 100svh; padding: 5.25rem 1rem 5.75rem; scroll-snap-align: start; scroll-snap-stop: always; }
+.indhold { width: 100%; min-width: 0; max-width: 1200px; margin: 0 auto; }
+.indhold h2 { margin-bottom: 1.25rem; }
+
+/* Når man klikker på et klip i tidslinjen, går sektionen fra sløret til skarp */
+.skaerm:target .indhold { animation: skarp 1.2s ease-in-out; }
+@keyframes skarp { from { opacity: 0; filter: blur(25px); } to { opacity: 1; filter: blur(0); } }
+
+.hero { display: grid; gap: 2rem; align-items: center; }
+.hero h1 { padding-right: 0.5em; }
+
+/* Afstanden giver plads til manden, der hænger ned under overskriften */
+.knapper { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 4.5rem; }
+
+/* På telefoner ligger videoerne på en række, man swiper i */
+.klip-raekke { display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; }
+.klip-raekke .klip { flex: 0 0 82%; scroll-snap-align: start; }
+.klip-raekke.fire .klip { flex-basis: clamp(9.5rem, (100svh - 31rem) * 0.5625, 70%); }
+.fire h3 + p { display: none; }
+.fire .proces-link { font-size: 0.9rem; }
+
+/* Et værk ligner et klip i Premiere med navn og længde øverst */
+.klip { overflow: hidden; border-radius: 12px; }
+.klip h3, .klip p:not(.klip-navn) { padding: 0 0.9rem; }
+.klip h3 { padding-top: 0.9rem; }
+.klip h3 + p { padding-top: 0.3rem; padding-bottom: 0.75rem; color: var(--daempet); font-size: 0.95rem; line-height: 1.5; }
+.klip { display: flex; flex-direction: column; }
+.proces-link { margin-top: auto; padding: 0 0.9rem 1rem; font-weight: 600; line-height: 1.4; }
+
+.klip-navn {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.35rem 0.7rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Farver på klip */
+.violet .klip-navn, a.violet, li.violet { background: var(--violet); }
+.pink .klip-navn, a.pink, li.pink { background: var(--pink); }
+a.groen, li.groen { background: var(--groen); }
+
+.klip video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0c0319; }
+.fire video { aspect-ratio: 9 / 16; }
+.klip .hel { object-fit: contain; }
+
+/* Kundevideoen ligger på YouTube, så billedet er et link */
+.plakat { position: relative; display: block; }
+.plakat img { display: block; width: 100%; height: auto; }
+.plakat .knap { position: absolute; bottom: 1rem; left: 1rem; }
+.kunde > div { padding: 0.4rem 0.5rem 1.25rem; }
+.kunde .proces-link { display: inline-block; padding-bottom: 0; }
+
+.tal { margin-top: 0.75rem; padding: 1rem 1.25rem; border-radius: 12px; line-height: 1.45; }
+.tal-stort { color: var(--gul); font-family: Unbounded, Arial, sans-serif; font-size: 2rem; font-weight: 800; line-height: 1.3; }
+
+.om { display: grid; gap: 2rem; align-items: center; }
+.om p + p { margin-top: 1rem; }
+
+.om h3 { margin-top: 1.25rem; }
+.ord { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
+.ord li { padding: 0.35rem 0.8rem; border-radius: 6px; background: var(--violet); font-weight: 600; }
+.ord.program li { background: var(--pink); }
+
+/* Siden "Proces": tekst og billede til hvert trin */
+.trin { display: grid; gap: 1.5rem; align-items: center; }
+.trin h2 { margin-bottom: 0; font-size: clamp(1.8rem, 5vw, 3.4rem); }
+.trin .stor-tekst { margin-top: 1rem; }
+.trin .knapper { margin-top: 1.5rem; }
+.overskrift { margin-bottom: 0.75rem; color: var(--gul); font-family: Figtree, Arial, sans-serif; font-size: 1.0625rem; font-weight: 600; }
+.trin-billede { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 14px; }
+.trin-billede img, .trin-billede video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
+/* Samme billede igen, sløret og skaleret op, så det fylder feltet bag det skarpe */
+.trin-billede .slor { object-fit: cover; transform: scale(1.15); filter: blur(22px) brightness(0.65); }
+
+.mere { margin-top: 1.75rem; }
+
+/* Siden "Om mig" */
+.om-afsnit { display: grid; gap: 1rem; }
+.kan h2 { margin-bottom: 0; }
+.kan h3 { margin-top: 1.5rem; }
+
+/* Projektsiderne og siden "Om mig" */
+.projekt { max-width: 1232px; margin: 0 auto; padding: 7rem 1rem 2rem; }
+.projekt-top { display: grid; gap: 2rem; align-items: center; }
+.hoej .klip { width: 100%; max-width: 340px; margin: 0 auto; }
+.hoej .klip video { aspect-ratio: 9 / 16; }
+.projekt h1 { font-size: clamp(2rem, 5.5vw, 4rem); overflow-wrap: anywhere; }
+.stor-tekst { max-width: 36em; margin-top: 1.25rem; font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.5; }
+.projekt dl { display: grid; gap: 0.75rem; margin: 2rem 0 0; }
+.projekt dl div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding-top: 0.75rem; border-top: 1px solid rgb(255 255 255 / 20%); }
+.projekt dt { color: var(--daempet); }
+.projekt dd { margin: 0; font-weight: 600; }
+.bag { display: grid; gap: 2.5rem; margin-top: 5rem; }
+.bag h2 { margin-bottom: 1.25rem; }
+.trin-liste { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.trin-liste li { padding: 1.1rem 1.25rem; border-radius: 10px; }
+.trin-liste p { margin-top: 0.35rem; }
+.billeder { display: grid; gap: 1rem; align-items: start; }
+.billeder figure { margin: 0; overflow: hidden; border-radius: 12px; }
+.billeder img { display: block; width: 100%; height: auto; }
+.billeder figcaption { padding: 0.6rem 0.9rem; color: var(--daempet); font-size: 0.95rem; }
+.laert { padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: 16px; }
+.laert p { max-width: 44em; font-size: 1.15rem; }
+.naeste { margin-top: 4rem; }
+.naeste a { display: block; padding: 1.5rem; border-radius: 16px; font-family: Unbounded, Arial, sans-serif; font-size: clamp(1.3rem, 4vw, 2.4rem); font-weight: 700; text-decoration: none; }
+.naeste span { display: block; color: var(--daempet); font-family: Figtree, Arial, sans-serif; font-size: 1rem; font-weight: 400; }
+
+/* Kontaktformular */
+form { display: grid; gap: 0.4rem; width: 100%; max-width: 520px; }
+form label { margin-top: 0.6rem; font-weight: 600; }
+form input, form textarea { width: 100%; padding: 0.75rem 0.9rem; border: 1px solid rgb(255 255 255 / 45%); border-radius: 9px; background: rgb(20 6 43 / 55%); color: var(--tekst); font: inherit; resize: vertical; }
+form input:focus-visible, form textarea:focus-visible { outline: 3px solid var(--gul); outline-offset: 1px; }
+form .knap { justify-self: start; margin-top: 1rem; }
+
+/* Kontakt */
+.kontakt-boks { display: grid; gap: 1.5rem; padding: clamp(1.25rem, 4vw, 3.5rem); border-radius: 24px; }
+.kontakt-boks h2 { font-size: clamp(1.6rem, 4vw, 3rem); font-weight: 800; }
+.knap.stor { padding: 0.75rem 1.4rem; }
+.mail { margin-top: 1rem; color: var(--daempet); }
+
+footer a { margin-right: 1.25rem; }
+footer { max-width: 1232px; margin: 0 auto; padding: 2rem 1rem; color: var(--daempet); }
+
+/* Menuen nederst ligner tidslinjen i Premiere */
+.tidslinje, .markoer {
+  right: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 1200px;
+  height: 3.75rem;
+  margin: 0 auto;
+  padding: 0.6rem;
+  border-radius: 14px;
+}
+.tidslinje, .markoer { position: fixed; bottom: 0.75rem; }
+.tidslinje { z-index: 10; background: rgb(28 8 62 / 60%); }
+
+.spor-linje { position: relative; display: flex; flex: 1; gap: 2px; min-width: 0; }
+
+.spor-linje a {
+  flex: 1 1 0;
+  padding: 0.5rem 0.1rem;
+  border-radius: 5px;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spor-linje a:hover { box-shadow: inset 0 0 0 2px var(--gul); }
+
+/* Tid og gul streg (playhead). Felterne ligger under hinanden og er lige så høje som sektionerne.
+   clip-path klipper hvert felt til, så man kun ser tiden og stregen fra det felt, der er på skærmen.
+   De vises kun på computer */
+.felter { display: none; position: absolute; z-index: 11; top: 0; right: 0; left: 0; pointer-events: none; }
+.felt { height: 100svh; clip-path: inset(0); }
+.markoer { border: 1px solid transparent; }
+.tid { width: 7rem; padding-left: 0.5rem; color: var(--gul); font-family: "JetBrains Mono", monospace; font-size: 0.95rem; }
+/* Stregen er gennemsigtig på midten, så man kan læse teksten på klippet */
+.streg { position: absolute; top: -1.5rem; bottom: -1.5rem; width: 2px; background: linear-gradient(var(--gul) 30%, transparent 30%, transparent 70%, var(--gul) 70%); }
+.streg::before { content: ""; position: absolute; top: 0; left: -5px; border: 6px solid transparent; border-top-color: var(--gul); border-bottom-width: 0; }
+
+/* Stregen står på midten af det klip, man er på. Forsiden har 6 klip */
+.streg-1 { left: 8.33%; }
+.streg-2 { left: 25%; }
+.streg-3 { left: 41.67%; }
+.streg-4 { left: 58.33%; }
+.streg-5 { left: 75%; }
+.streg-6 { left: 91.67%; }
+
+/* Siden "Proces" har 5 klip */
+.fem .streg-1 { left: 10%; }
+.fem .streg-2 { left: 30%; }
+.fem .streg-3 { left: 50%; }
+.fem .streg-4 { left: 70%; }
+.fem .streg-5 { left: 90%; }
+
+/* Telefoner: kontakt ligger i menuen nederst, så knappen i toppen skjules */
+@media (max-width: 499px) {
+  .top .knap { display: none; }
+  .top-menu { gap: 0; }
+  .logo { font-size: 0.7rem; }
+  .top-link, .projekter summary { padding-right: 0.35rem; padding-left: 0.35rem; font-size: 0.85rem; }
+  .spor-linje a { font-size: 0.67rem; }
+}
+@media (max-width: 379px) {
+  .spor-linje a { font-size: 0.6rem; }
+  .logo { font-size: 0.6rem; }
+}
+
+/* Tablet */
+@media (min-width: 700px) {
+  .om { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
+  .top-menu { gap: 0.75rem; }
+  .logo { font-size: 1rem; }
+  .spor-linje a { font-size: 0.9rem; }
+}
+
+/* Computer */
+@media (min-width: 950px) {
+  .forside { scroll-snap-type: y mandatory; }
+  .hero { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .trin { grid-template-columns: 2fr 3fr; gap: 3rem; }
+  .trin-billede { max-height: calc(100svh - 12rem); }
+
+  /* Videoerne får en bredde ud fra skærmens højde, så det hele kan stå på én skærm */
+  .some-gitter { display: flex; gap: 1rem; }
+  .klip-raekke { gap: 1rem; overflow: visible; }
+
+  /* scroll-snap-align: none, så siden kun stopper ved sektionerne og ikke også ved videoerne */
+  .klip-raekke .klip { flex: 0 1 calc((100svh - 22rem) * 1.7778); scroll-snap-align: none; }
+  .klip-raekke.fire { flex: 0 1 auto; min-width: 0; }
+  .klip-raekke.fire .klip { flex: 0 1 calc((100svh - 22rem) * 0.5625); width: calc((100svh - 22rem) * 0.5625); }
+  .tal { flex: 1 0 13rem; display: grid; align-content: center; gap: 0.75rem; margin: 0; }
+  .kunde { display: grid; grid-template-columns: 3fr 2fr; align-items: center; max-width: calc((100svh - 16rem) * 2.9); }
+  .kontakt-boks { grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .kunde > div { padding: 1rem; }
+  .kunde h3 { font-size: 1.5rem; }
+
+  .hoej .projekt-top { grid-template-columns: 340px 1fr; gap: 4rem; }
+  .bred .projekt-top { grid-template-columns: 3fr 2fr; gap: 3rem; }
+  .om-afsnit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .om-afsnit .bredt { grid-column: 1 / -1; }
+  .trin-liste { grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .billeder { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+}
+
+/* Tid og streg i tidslinjen, og plads til tiden i venstre side */
+@media (min-width: 1000px) and (min-height: 620px) {
+  .felter { display: block; }
+  .tidslinje { padding-left: 8.6rem; }
+}
+
+/* Lave skærme, for eksempel små bærbare */
+@media (min-width: 950px) and (max-height: 760px) {
+  .indhold h3 + .ord, .om h3 { margin-top: 0.6rem; }
+  .ord li { padding: 0.2rem 0.6rem; font-size: 0.9rem; }
+  .om .mere { margin-top: 1rem; }
+  .klip-raekke h3 + p { display: none; }
+  .klip-raekke.fire .klip { flex-basis: calc((100svh - 24rem) * 0.5625); }
+  .kontakt-boks { padding: 0.75rem 2rem; }
+  .kontakt-boks label { margin-top: 0.2rem; }
+  .kontakt-boks input, .kontakt-boks textarea { padding: 0.5rem 0.8rem; }
+  .kontakt-boks .knap { margin-top: 0.5rem; }
+}
+
+/* Store skærme får bredere indhold */
+@media (min-width: 1700px) and (min-height: 850px) {
+  .indhold, .top, .tidslinje, .markoer { max-width: 1500px; }
+}
+
+/* Høje skærme har plads til teksten under de lodrette videoer */
+@media (min-width: 950px) and (min-height: 850px) {
+  .fire h3 + p { display: block; }
+  .klip-raekke.fire .klip { flex-basis: calc((100svh - 28rem) * 0.5625); width: calc((100svh - 28rem) * 0.5625); }
+}
+
+/* Til folk, der har slået bevægelse fra på deres enhed */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mand, .skaerm:target .indhold { animation: none; }
+}
